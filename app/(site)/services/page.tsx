@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 import { generalMessage, serviceMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Car decoration and customization services",
-  description: "Interior and exterior car decoration, seat cover installation, accessory fitting, lighting and custom interior work by Rahma Car Decor.",
+  title: "Wraps, PPF, window tint and interiors",
+  description: "Paint protection film, vehicle wraps, window tint, ceramic coating, detailing, leather upholstery and starlight headliners in Addis Ababa.",
   path: "/services",
 });
 
@@ -22,7 +22,7 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHeader title="Services">
-        Decoration, fitting and customization for your car. Tell us what you want to change and we&apos;ll agree the plan before work begins.
+        Exterior protection and styling, and interior work, under one roof in Addis Ababa.
       </PageHeader>
       <div className="wrap-page section-y">
         {services.length === 0 ? (
@@ -40,13 +40,13 @@ export default async function ServicesPage() {
                 </Link>
                 <div>
                   <h2 className="display text-3xl sm:text-4xl">
-                    <Link href={`/services/${service.slug}`} className="hover:text-cognac-deep">{service.name}</Link>
+                    <Link href={`/services/${service.slug}`} className="hover:text-brand-deep">{service.name}</Link>
                   </h2>
                   <p className="mt-4 max-w-lg text-lg text-steel">{service.summary}</p>
                   <ul className="mt-6 space-y-2.5">
                     {service.benefits.map((benefit) => (
                       <li key={benefit} className="flex gap-3">
-                        <Check className="mt-0.5 size-5 shrink-0 text-cognac-deep" aria-hidden="true" /> {benefit}
+                        <Check className="mt-0.5 size-5 shrink-0 text-brand-deep" aria-hidden="true" /> {benefit}
                       </li>
                     ))}
                   </ul>

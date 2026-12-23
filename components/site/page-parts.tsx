@@ -56,7 +56,7 @@ export function Breadcrumbs({ items }: { items: { href: string; label: string }[
 export function ToConfirm({ children }: { children: ReactNode }) {
   if (!SHOW_DRAFTS) return null;
   return (
-    <p className="rounded-sm border border-dashed border-cognac px-4 py-3 text-sm text-muted-foreground">
+    <p className="rounded-sm border border-dashed border-brand px-4 py-3 text-sm text-muted-foreground">
       <strong className="font-semibold text-foreground">To confirm:</strong> {children}
     </p>
   );

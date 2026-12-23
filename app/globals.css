@@ -14,8 +14,8 @@
   --color-steel: var(--steel);
   --color-silver: var(--silver);
   --color-mist: var(--mist);
-  --color-cognac: var(--cognac);
-  --color-cognac-deep: var(--cognac-deep);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -47,8 +47,8 @@
   --steel: #5d646b;
   --silver: #b9bfc5;
   --mist: #f1f3f4;
-  --cognac: #c97b3d;
-  --cognac-deep: #8f4c1c;
+  --brand: #f9c301;
+  --brand-deep: #765900;
 
   --background: #ffffff;
   --foreground: var(--ink);
@@ -62,12 +62,12 @@
   --secondary-foreground: var(--ink);
   --muted: var(--mist);
   --muted-foreground: var(--steel);
-  --accent: var(--cognac);
+  --accent: var(--brand);
   --accent-foreground: var(--ink);
   --destructive: #b3261e;
   --border: #d9dde0;
   --input: #aab1b7;
-  --ring: var(--cognac);
+  --ring: var(--brand);
   --radius: 0.25rem;
 }
 
@@ -87,7 +87,7 @@
   --muted-foreground: #a9b0b7;
   --border: #33373b;
   --input: #5a6067;
-  --cognac-deep: #dd9558;
+  --brand-deep: #f9c301;
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -98,7 +98,7 @@
   body { @apply bg-background text-foreground; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: var(--cognac); color: var(--ink); }
+  ::selection { background: var(--brand); color: var(--ink); }
 }
 
 /* Wide cut of Archivo, like the lettering on a boot lid. */
@@ -120,10 +120,10 @@
   padding-block: clamp(4rem, 9vw, 7.5rem);
 }
 
-/* Brand signature: a row of slanted contrast stitching where two panels meet. */
+/* Signature: a row of slanted contrast stitching where two panels meet. */
 @utility stitch {
   height: 3px;
-  background: repeating-linear-gradient(90deg, var(--stitch, var(--cognac)) 0 11px, transparent 11px 18px);
+  background: repeating-linear-gradient(90deg, var(--stitch, var(--brand)) 0 11px, transparent 11px 18px);
   transform: skewX(-32deg);
 }
 

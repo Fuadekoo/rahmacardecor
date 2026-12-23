@@ -30,7 +30,7 @@ export function CategoryIndex({ categories }: { categories: Category[] }) {
               </span>
               <ArrowUpRight
                 aria-hidden="true"
-                className={cn("size-5 text-cognac transition-opacity lg:size-6", active === i ? "lg:opacity-100" : "lg:opacity-0")}
+                className={cn("size-5 text-brand transition-opacity lg:size-6", active === i ? "lg:opacity-100" : "lg:opacity-0")}
               />
             </Link>
           </li>

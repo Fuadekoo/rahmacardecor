@@ -28,12 +28,12 @@ export async function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       <h3 className="mt-4 leading-snug font-semibold sm:text-lg">
-        <Link href={`/products/${product.slug}`} className="after:absolute after:inset-0 hover:text-cognac-deep">
+        <Link href={`/products/${product.slug}`} className="after:absolute after:inset-0 hover:text-brand-deep">
           {product.name}
         </Link>
       </h3>
       <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{product.summary}</p>
-      <p className={cn("mt-2 text-sm font-medium", product.price === null && "text-cognac-deep")}>
+      <p className={cn("mt-2 text-sm font-medium", product.price === null && "text-brand-deep")}>
         {formatPrice(product.price, business.currency)}
       </p>
     </article>

@@ -8,8 +8,8 @@ import { pageMetadata } from "@/lib/site";
 import { generalMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gallery: our work and inspiration",
-  description: "Car interiors, lighting and exterior styling: projects and ideas from Rahma Car Decor.",
+  title: "Our work: wrapped, tinted and protected cars",
+  description: "Real cars finished by Rahma Car Decor in Addis Ababa: vehicle wraps, paint protection film, window tint and interiors.",
   path: "/gallery",
 });
 
@@ -21,7 +21,7 @@ export default async function GalleryPage() {
     <>
       <PageHeader title={projects.length > 0 ? "Our work" : "Find your look"}>
         {projects.length > 0
-          ? "Cars we have decorated, customized and finished. Tap a photo for a closer look."
+          ? "Real cars, finished in our studio in Addis Ababa. Tap a photo for a closer look."
           : "Interiors, lighting and exterior details to spark ideas. See something you like? Send it to us."}
       </PageHeader>
       <div className="wrap-page section-y space-y-20">

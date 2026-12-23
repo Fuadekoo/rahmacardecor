@@ -24,7 +24,7 @@ export default async function OverviewPage() {
   const checklist = [
     { done: !!business.whatsapp, label: "Add your WhatsApp number", href: "/admin/settings/business" },
     { done: !!business.phone, label: "Add your phone number", href: "/admin/settings/business" },
-    { done: !!(business.address || business.city), label: "Add your address", href: "/admin/settings/business" },
+    { done: !!(business.address || business.mapQuery), label: "Add your street address or map location", href: "/admin/settings/business" },
     { done: business.hours.length > 0, label: "Add your opening hours", href: "/admin/settings/business" },
     { done: !!business.currency, label: "Set the currency for prices", href: "/admin/settings/business" },
     { done: published.categories > 0, label: "Publish the categories you sell", href: "/admin/categories" },
@@ -40,7 +40,7 @@ export default async function OverviewPage() {
     <>
       <h1 className="display text-3xl sm:text-4xl">Overview</h1>
       {SHOW_DRAFTS && (
-        <p className="mt-5 max-w-3xl rounded-sm bg-cognac px-4 py-3 text-ink">
+        <p className="mt-5 max-w-3xl rounded-sm bg-brand px-4 py-3 text-ink">
           Preview mode is on: visitors can see drafts, and search engines are told to stay away. Set SHOW_DRAFT_CONTENT to false before launch.
         </p>
       )}
@@ -48,7 +48,7 @@ export default async function OverviewPage() {
         <div className="space-y-12">
           <section>
             <h2 className="text-lg font-semibold">
-              Recent inquiries {newInquiries > 0 && <span className="ml-2 rounded-sm bg-cognac px-2 py-0.5 text-sm">{newInquiries} new</span>}
+              Recent inquiries {newInquiries > 0 && <span className="ml-2 rounded-sm bg-brand px-2 py-0.5 text-sm">{newInquiries} new</span>}
             </h2>
             {recent.rows.length === 0 ? (
               <p className="mt-3 text-steel">Messages from the contact form will appear here.</p>
@@ -86,7 +86,7 @@ export default async function OverviewPage() {
             {checklist.map(({ done, label, href }) => (
               <li key={label} className="border-b">
                 <Link href={href} className="flex items-center gap-3 py-3 hover:bg-mist">
-                  {done ? <Check className="size-5 text-cognac-deep" aria-label="Done" /> : <Circle className="size-5 text-silver" aria-label="To do" />}
+                  {done ? <Check className="size-5 text-brand-deep" aria-label="Done" /> : <Circle className="size-5 text-silver" aria-label="To do" />}
                   <span className={done ? "text-steel line-through" : ""}>{label}</span>
                 </Link>
               </li>

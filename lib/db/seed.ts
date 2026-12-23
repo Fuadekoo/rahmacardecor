@@ -1,9 +1,12 @@
 import type { Pair } from "../types.ts";
 
 /**
- * Starter catalogue. Everything here is inserted as a DRAFT: it describes the
- * kinds of products and services listed in the project brief, not confirmed
- * stock. Prices and availability are left for the business to supply.
+ * Starting content for a new database.
+ *
+ * Services and gallery projects come from the business's existing website
+ * (rahmacardecor.com), so they start PUBLISHED. Categories and products follow
+ * the project brief, are not confirmed stock and use stock photos, so they
+ * start as DRAFTS. Prices and availability are left for the business to supply.
  */
 
 const img = (name: string) => `/images/${name}.jpg`;
@@ -197,85 +200,156 @@ export const seedProducts: SeedProduct[] = [
 
 export const seedServices = [
   {
-    slug: "interior-car-decoration",
-    name: "Interior Car Decoration",
-    summary: "Seats, trim and details brought together into one considered cabin.",
+    slug: "paint-protection-film",
+    name: "Paint Protection Film",
+    summary: "An invisible shield over the factory paint.",
     description:
-      "Interior decoration works best as a plan, not a pile of parts. We look at your seats, door panels, wheel, mats and lighting together, then agree the colours and materials that suit the car.\n\nYou can do it all at once or in stages, starting with what bothers you most.",
-    benefits: ["Colours and materials chosen to work together", "Can be done in stages", "Advice based on how you use the car"],
-    image: "pleated-cognac-seat",
+      "A clear thermoplastic polyurethane film laid over the painted panels that take the road's punishment. Stone chips, debris and sun meet the film instead of the paint, and the original colour and gloss stay fully visible beneath it.\n\nChoose full-body coverage, or protection cut for the high-impact zones of the way you drive.",
+    benefits: ["Defends against stone chips and road debris", "Self-heals light scratches", "Resists UV and paint fading", "Keeps the gloss, and the resale value"],
+    image: "/images/work/mercedes-ppf-tint.webp",
     featured: true,
+    status: "published",
   },
   {
-    slug: "exterior-decoration",
-    name: "Exterior Decoration",
-    summary: "Trim, film and accents that change how your car meets the street.",
+    slug: "vehicle-wrap",
+    name: "Vehicle Wrap",
+    summary: "A new colour or finish, laid over the paint.",
     description:
-      "From small accents to larger panels, exterior work depends on preparation. Surfaces are cleaned and checked first, then each piece is positioned, fitted and finished at the edges.",
-    benefits: ["Surfaces prepared before anything is applied", "Options from subtle to bold", "Edges checked before handover"],
-    image: "wrap-installation",
+      "Full or partial vinyl wraps in gloss, satin or matte, from a quiet black to a colour that stops traffic. Cut, edge-wrapped and installed by hand, panel by panel.",
+    benefits: ["Gloss, satin or matte finishes", "Full or partial coverage", "Edge-wrapped by hand, panel by panel"],
+    image: "/images/work/jetour-wrap-tint.webp",
     featured: true,
+    status: "published",
   },
   {
-    slug: "seat-cover-installation",
-    name: "Seat Cover Installation",
-    summary: "A tight, even fit without loose corners or crooked seams.",
+    slug: "window-tint",
+    name: "Window Tint",
+    summary: "Shade, privacy and a cleaner line.",
     description:
-      "A good seat cover can look poor if it is rushed. We tension each panel, line up the seams and make sure headrests, belts and seat controls stay clear.",
-    benefits: ["Seams lined up and panels tensioned", "Belts and controls left clear", "Bring your own covers or choose from ours"],
-    image: "front-seats",
+      "Tint film for the side and rear glass, chosen by shade to balance privacy, a cooler cabin and the look you want from the outside.",
+    benefits: ["Shade chosen to suit you", "More privacy", "A cooler cabin"],
+    image: "/images/work/v6-ppf-tint.webp",
     featured: true,
+    status: "published",
   },
   {
-    slug: "car-accessories-installation",
-    name: "Car Accessories Installation",
-    summary: "Your new parts fitted neatly, with nothing left hanging.",
+    slug: "paint-polish",
+    name: "Paint Polish",
+    summary: "Depth and clarity brought back to the paint.",
     description:
-      "Cameras, chargers, lighting, pedals and trim all look better when they are fitted properly. We plan the cable route first, then fit, test and show you how everything works.",
-    benefits: ["Cables routed out of sight", "Tested before you leave", "A quick walkthrough of how it works"],
-    image: "console-installation",
+      "Polishing that lifts dullness and fine swirl marks from the paint, so it reads deep and reflective again. Often the first step before film or coating.",
+    benefits: ["Lifts dullness and fine swirl marks", "Prepares paint for film or coating"],
+    image: "/images/work/mercedes-ppf-tint-polish.webp",
+    featured: false,
+    status: "published",
   },
   {
-    slug: "interior-customization",
-    name: "Interior Customization",
-    summary: "Custom colours, stitching and materials made to your brief.",
+    slug: "ceramic-coating",
+    name: "Ceramic Coating",
+    summary: "A hard, glossy layer that keeps the paint easy to clean.",
     description:
-      "When an off-the-shelf part won't do, start with an idea. Bring a photo, a colour or a car you admire. We'll talk through what is practical, what it involves and what it would cost.",
-    benefits: ["Your choice of colour and stitching", "Clear agreement before work begins", "One-off details for your car"],
-    image: "upholstery-sewing",
-    featured: true,
+      "A coating bonded to the paint that adds a glassy gloss and makes dust and road grime easier to wash away.",
+    benefits: ["A glassy gloss", "Dust and grime wash off more easily"],
+    image: "/images/paint-polishing.jpg",
+    featured: false,
+    status: "published",
   },
   {
-    slug: "lighting-customization",
-    name: "Lighting Customization",
-    summary: "Ambient cabin light and exterior lighting, cleanly installed.",
+    slug: "auto-detailing",
+    name: "Auto Detailing",
+    summary: "Inside and out, presented at its best.",
     description:
-      "Lighting sets the mood of a cabin after dark. We help you pick a colour and brightness that is comfortable to drive with, and keep the wiring hidden.",
-    benefits: ["Comfortable brightness for night driving", "Hidden wiring", "Interior and exterior options"],
-    image: "ambient-cabin-night",
+      "A complete finishing pass on the exterior and the cabin: paint, glass, trim and interior surfaces brought to a pristine presentation standard.",
+    benefits: ["Paint, glass and trim", "Interior surfaces included"],
+    image: "/images/foam-wash.jpg",
+    featured: false,
+    status: "published",
   },
   {
-    slug: "car-styling",
-    name: "Car Styling",
-    summary: "A complete look, planned from wheels to window line.",
+    slug: "car-decoration-and-styling",
+    name: "Car Decoration and Styling",
+    summary: "Your taste, built into the car.",
     description:
-      "Styling brings the outside of the car together: film, trim, lights and wheels. Show us what you like and we'll help you find the version of it that suits your car.",
-    benefits: ["One plan for the whole car", "Honest advice on what suits the shape", "Work agreed step by step"],
-    image: "wrap-film",
+      "Custom styling designed around your taste and the lines of your car, from considered accents to a complete visual transformation.",
+    benefits: ["Designed around your taste", "From small accents to a complete change"],
+    image: "/images/work/tacoma-wrap-matt-tint.webp",
+    featured: false,
+    status: "published",
   },
-].map((s) => ({ featured: false, ...s, image: img(s.image) }));
+  {
+    slug: "leather-upholstery",
+    name: "Leather Upholstery",
+    summary: "Seats and trim re-covered by hand.",
+    description:
+      "Seats, door cards and trim re-covered in leather, cut and stitched to the shape of your car in the colour and stitch you choose.",
+    benefits: ["Your choice of colour and stitch", "Cut to the shape of your car"],
+    image: "/images/pleated-cognac-seat.jpg",
+    featured: false,
+    status: "published",
+  },
+  {
+    slug: "alcantara-trim",
+    name: "Alcantara Trim",
+    summary: "Soft suede where your hands rest.",
+    description:
+      "Steering wheels, headliners, dashboards and trim pieces wrapped in Alcantara for grip, warmth and a quieter, matte cabin.",
+    benefits: ["Better grip on the wheel", "A calm, matte finish"],
+    image: "/images/stitched-seat-shadow.jpg",
+    featured: false,
+    status: "published",
+  },
+  {
+    slug: "starlight-headliner",
+    name: "Starlight Headliner",
+    summary: "A night sky above the cabin.",
+    description:
+      "Fibre-optic points set into the headliner, glowing like a clear night sky above the seats.",
+    benefits: ["Fibre-optic points set into the headliner"],
+    image: "/images/starlight-headliner.jpg",
+    featured: false,
+    status: "published",
+  },
+  {
+    slug: "cabin-restoration",
+    name: "Cabin Restoration",
+    summary: "Worn interiors made right again.",
+    description:
+      "Tired, torn or faded cabins brought back through repair, re-colouring and re-trimming that respects the original design.",
+    benefits: ["Repair, re-colouring and re-trimming", "Respects the original design"],
+    image: "/images/upholstery-sewing.jpg",
+    featured: false,
+    status: "published",
+  },
+];
 
+/** Cars finished in the studio: title, work done, filter group, photo. */
 export const seedGallery = [
-  ["Cognac rear bench", "Interior", "cognac-rear-bench"],
-  ["Quilted white seat", "Interior", "quilted-white-seat"],
-  ["Contrast dashboard stitching", "Interior", "dashboard-stitching"],
-  ["Blue ambient cabin", "Lighting", "ambient-cabin-night"],
-  ["Mesh alloy wheel", "Exterior", "alloy-wheel"],
-  ["Red quilted seats", "Interior", "red-quilted-seats"],
-  ["Mirror in monochrome", "Exterior", "mirror-monochrome"],
-  ["Deep gloss polish", "Exterior", "paint-polishing"],
-  ["Classic tan interior", "Interior", "tan-classic-interior"],
-  ["Tail light and paint", "Exterior", "tail-light"],
-  ["Halo headlight", "Lighting", "halo-headlight"],
-  ["Stitched seat in shadow", "Interior", "stitched-seat-shadow"],
-].map(([title, category, image]) => ({ title, category, image: img(image) }));
+  ["Lexus", "Vehicle wrap and window tint", "Wraps", "lexus-wrap-tint-2"],
+  ["Jetour", "Vehicle wrap and window tint", "Wraps", "jetour-wrap-tint"],
+  ["Toyota Land Cruiser V8", "Vehicle wrap, purple", "Wraps", "v8-wrap-purple"],
+  ["Mercedes-Benz", "Paint protection film and window tint", "Paint protection", "mercedes-ppf-tint"],
+  ["Tesla", "Vehicle wrap", "Wraps", "tesla-wrap-2"],
+  ["BYD", "Vehicle wrap and window tint", "Wraps", "byd-wrap-tint"],
+  ["Toyota Land Cruiser 70", "Paint protection film and window tint", "Paint protection", "lc70-ppf-tint"],
+  ["Toyota Hilux", "Vehicle wrap and window tint, black", "Wraps", "hilux-wrap-tint-black"],
+  ["Mercedes-Benz", "Paint protection film, window tint and paint polish", "Paint protection", "mercedes-ppf-tint-polish-2"],
+  ["Nissan Patrol", "Paint protection film and window tint", "Paint protection", "patrol-ppf-tint"],
+  ["Toyota Tacoma", "Vehicle wrap and window tint, matte", "Wraps", "tacoma-wrap-matt-tint"],
+  ["Honda", "Paint protection film and window tint", "Paint protection", "honda-ppf-tint"],
+  ["Tesla", "Vehicle wrap", "Wraps", "tesla-wrap"],
+  ["Toyota Land Cruiser V6", "Paint protection film and window tint", "Paint protection", "v6-ppf-tint"],
+  ["Mercedes-Benz", "Paint protection film and window tint", "Paint protection", "mercedes-ppf-tint-2"],
+  ["BYD", "Vehicle wrap and window tint", "Wraps", "byd-wrap-tint-2"],
+  ["Toyota HiAce", "Vehicle wrap and window tint", "Wraps", "hiace-wrap-tint"],
+  ["Lexus", "Vehicle wrap and window tint", "Wraps", "lexus-wrap-tint"],
+  ["Mercedes-Benz", "Paint protection film, window tint and paint polish", "Paint protection", "mercedes-ppf-tint-polish"],
+  ["Toyota Land Cruiser V8", "Vehicle wrap, purple", "Wraps", "v8-wrap-purple-2"],
+  ["BYD Song Plus", "Leather upholstery", "Interior", "byd-upholstery"],
+].map(([title, description, category, image]) => ({
+  title,
+  description,
+  category,
+  image: `/images/work/${image}.webp`,
+  kind: "project",
+  status: "published",
+}));

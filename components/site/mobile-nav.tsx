@@ -25,7 +25,7 @@ export function MobileNav({ children }: { children: ReactNode }) {
         <Brand onClick={close} />
         <nav aria-label="Mobile" className="mt-10 flex flex-col">
           {[{ href: "/", label: "Home" }, ...mainNav].map(({ href, label }) => (
-            <Link key={href} href={href} onClick={close} className="display border-b py-4 text-2xl transition-colors hover:text-cognac">
+            <Link key={href} href={href} onClick={close} className="display border-b py-4 text-2xl transition-colors hover:text-brand">
               {label}
             </Link>
           ))}

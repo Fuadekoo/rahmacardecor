@@ -22,7 +22,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
                 onClick={() => setActive(i)}
                 aria-label={`Show photo ${i + 1} of ${images.length}`}
                 aria-pressed={active === i}
-                className={cn("block rounded-sm ring-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring", active === i && "ring-2 ring-cognac")}
+                className={cn("block rounded-sm ring-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring", active === i && "ring-2 ring-brand")}
               >
                 <Image src={src} alt="" width={160} height={160} className="size-20 rounded-sm object-cover" />
               </button>

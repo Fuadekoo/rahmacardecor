@@ -3,7 +3,7 @@ import { getCategories, getServices, getSettings } from "@/lib/content";
 import { phoneHref } from "@/lib/format";
 import { mainNav } from "@/lib/site";
 import type { BusinessSettings } from "@/lib/types";
-import { BrandMark } from "./brand";
+import { Logo } from "./brand";
 import { Seam } from "./stitch";
 
 export function socialLinks(business: BusinessSettings) {
@@ -43,12 +43,12 @@ export async function Footer() {
       <Seam />
       <div className="wrap-page grid grid-cols-2 gap-x-6 gap-y-12 pt-20 pb-12 lg:grid-cols-[1.6fr_1fr_1.2fr_1.2fr]">
         <div className="max-lg:col-span-2">
-          <BrandMark className="size-12" />
+          <Logo className="h-12 w-auto" />
           <p className="display mt-5 text-2xl">{business.name}</p>
           <p className="mt-2 max-w-xs text-muted-foreground">{business.tagline}</p>
           <address className="mt-6 space-y-1 not-italic">
-            {business.phone && <a className="block w-fit py-0.5 hover:text-cognac" href={phoneHref(business.phone)}>{business.phone}</a>}
-            {business.email && <a className="block w-fit py-0.5 hover:text-cognac" href={`mailto:${business.email}`}>{business.email}</a>}
+            {business.phone && <a className="block w-fit py-0.5 hover:text-brand" href={phoneHref(business.phone)}>{business.phone}</a>}
+            {business.email && <a className="block w-fit py-0.5 hover:text-brand" href={`mailto:${business.email}`}>{business.email}</a>}
             {address && <p className="text-muted-foreground">{address}</p>}
           </address>
         </div>

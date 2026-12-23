@@ -79,7 +79,7 @@ export function AdminForm({
           <div key={field.name} className="space-y-2">
             {field.type === "checkbox" ? (
               <label className="flex w-fit items-center gap-3 py-1 font-medium">
-                <input type="checkbox" name={field.name} defaultChecked={value === "on"} className="size-5 accent-cognac" /> {field.label}
+                <input type="checkbox" name={field.name} defaultChecked={value === "on"} className="size-5 accent-brand" /> {field.label}
               </label>
             ) : (
               <>

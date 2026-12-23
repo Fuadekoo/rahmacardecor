@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Only facts the business has supplied are included. */
 function businessJsonLd(b: BusinessSettings) {
   return {
-    "@type": "AutoPartsStore",
+    "@type": "AutoBodyShop",
     "@id": absoluteUrl("/#business"),
     name: b.name,
     description: b.description,
@@ -49,7 +49,7 @@ function SectionHeading({ title, href, link }: { title: string; href?: string; l
     <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 lg:mb-14">
       <h2 className="display max-w-2xl text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
       {href && (
-        <Link href={href} className="group inline-flex items-center gap-2 py-1 font-semibold underline decoration-cognac decoration-2 underline-offset-6">
+        <Link href={href} className="group inline-flex items-center gap-2 py-1 font-semibold underline decoration-brand decoration-2 underline-offset-6">
           {link} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       )}
@@ -71,20 +71,22 @@ export default async function HomePage() {
       <JsonLd data={businessJsonLd(business)} />
 
       <section className="on-ink relative isolate flex min-h-[min(calc(100svh-4.5rem),54rem)] flex-col justify-end overflow-hidden">
-        <Image src={home.heroImage} alt="" fill preload sizes="100vw" className="-z-10 object-cover object-[62%_50%]" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/40 to-ink/10" />
-        <div className="wrap-page pt-40 pb-14 lg:pb-20">
-          <h1 className="display rise-in text-[clamp(2.5rem,6.6vw,5.75rem)]">
+        <div className="absolute inset-x-0 top-0 -z-10 h-[52%] lg:left-auto lg:h-full lg:w-[54%]">
+          <Image src={home.heroImage} alt="" fill preload sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-[50%_68%] lg:object-[50%_55%]" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:via-ink/40 lg:via-30% lg:to-60%" />
+        </div>
+        <div className="wrap-page pt-64 pb-28 lg:pt-40 lg:pb-20">
+          <h1 className="display rise-in max-w-3xl text-[clamp(2.375rem,4.3vw,4.25rem)]">
             {/* One line per sentence where there is room. */}
             {home.heroTitle.split(/(?<=[.!?])\s+/).map((sentence) => (
-              <span key={sentence} className="sm:block">{sentence} </span>
+              <span key={sentence} className="block">{sentence} </span>
             ))}
           </h1>
           <Stitch onLoad className="mt-7 max-w-md" />
-          <div className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-xl text-lg text-silver sm:text-xl">{home.heroText}</p>
+          <div className="mt-7 flex flex-col gap-8">
+            <p className="max-w-lg text-lg text-silver sm:text-xl">{home.heroText}</p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild variant="accent" size="xl"><Link href="/products">Explore products</Link></Button>
+              <Button asChild variant="accent" size="xl"><Link href={products.length > 0 ? "/products" : "/gallery"}>{products.length > 0 ? "Explore products" : "See our work"}</Link></Button>
               <Button asChild variant="outline" size="xl" className="border-white/50 bg-ink/30 hover:bg-white hover:text-ink">
                 <Link href="/contact">Contact us</Link>
               </Button>
@@ -165,8 +167,8 @@ export default async function HomePage() {
               <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 lg:grid-rows-2">
                 {looks.map((item, i) => (
                   <li key={item.id} className={cn("relative aspect-square overflow-hidden rounded-sm", i === 0 && "col-span-2 row-span-2")}>
-                    <Link href="/gallery" className="group block size-full">
-                      <Image src={item.image} alt={item.title} fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                    <Link href="/gallery" className="group relative block size-full">
+                      <Image src={item.image} alt={`${item.title}: ${item.description}`} fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover object-[50%_62%] transition-transform duration-700 ease-out group-hover:scale-105" />
                     </Link>
                   </li>
                 ))}
@@ -206,7 +208,7 @@ export default async function HomePage() {
       <section className="section-y">
         <div className="wrap-page grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div className="relative aspect-4/3 overflow-hidden rounded-sm lg:aspect-square">
-            <Image src={home.introImage} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src={home.introImage} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_65%]" />
           </div>
           <div>
             <h2 className="display text-3xl sm:text-4xl lg:text-5xl">{home.introTitle}</h2>

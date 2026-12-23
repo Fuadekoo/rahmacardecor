@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rahma Car Decor
 
-## Getting Started
+Business website and admin for Rahma Car Decor, a car decoration and protection studio in Addis Ababa. Built with Next.js (App Router), TypeScript, Tailwind CSS and shadcn/ui.
 
-First, run the development server:
+## Run it
+
+Needs Node.js 22.18 or newer.
 
 ```bash
+npm install
+cp .env.example .env.local
+npm run admin:create -- you@example.com   # asks for a password
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is at http://localhost:3000 and the admin at http://localhost:3000/admin. The database is created and filled with starting content the first time you run `dev` or `build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Drafts and preview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Services, gallery projects and contact details came from the existing rahmacardecor.com and start **published**. Product categories and products are unconfirmed suggestions with stock photos, so they start as **drafts**.
 
-## Learn More
+| `SHOW_DRAFT_CONTENT` | Visitors see | Search engines |
+| --- | --- | --- |
+| `false` or unset | Published items only | Allowed |
+| `true` | Drafts too, with a preview banner and "To confirm" notes | Blocked |
 
-To learn more about Next.js, take a look at the following resources:
+The setting is read at build time: rebuild after changing it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Sign in to `/admin` and work through the checklist on the Overview page.
+2. Correct and publish the products you sell, and delete the rest.
+3. Set `SITE_URL` to the real address and `SHOW_DRAFT_CONTENT=false`, then `npm run build`.
 
-## Deploy on Vercel
+## Hosting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Server with a disk** (VPS, Docker volume): the default SQLite file at `data/rahma.db` works. Back up the `data` folder, which also holds uploaded photos.
+- **Serverless** (Vercel and similar): the disk is not kept, so create a hosted libSQL database such as Turso and set `DATABASE_URL` and `DATABASE_AUTH_TOKEN`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Serve the site over HTTPS: the admin session cookie requires it in production. Rate limits use `X-Forwarded-For`, so make sure your proxy sets that header.
+
+## Where things are
+
+| Path | Contents |
+| --- | --- |
+| `app/(site)` | Public pages |
+| `app/admin` | Admin pages, all behind sign-in |
+| `components/site`, `components/admin`, `components/ui` | Public, admin and shadcn/ui components |
+| `lib/content.ts` | Cached queries for public pages |
+| `lib/admin/resources.ts` | Defines every admin form. Add a field here and a column in `lib/db/schema.ts` |
+| `lib/admin/actions.ts` | Server actions. Each one checks the session and validates input |
+| `lib/settings-defaults.ts`, `lib/db/seed.ts` | Starting content |
+| `docs/PHOTO_CREDITS.md` | Sources of the stock photos |
+
+## Scripts
+
+`npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`, `npm run db:setup`, `npm run admin:create -- <email>` (also resets a password).

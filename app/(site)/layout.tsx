@@ -16,6 +16,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <main id="main" className="flex-1">{children}</main>
       <Footer />
       {chat && (
+        <aside aria-label="WhatsApp">
         <a
           href={chat}
           target="_blank"
@@ -25,6 +26,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         >
           <WhatsAppIcon className="size-7" />
         </a>
+        </aside>
       )}
     </>
   );

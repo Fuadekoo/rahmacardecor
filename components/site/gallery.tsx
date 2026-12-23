@@ -16,7 +16,7 @@ function BeforeAfter({ item }: { item: GalleryItem }) {
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
         <Image src={item.beforeImage} alt={`${item.title}, before`} fill sizes="100vw" className="bg-ink object-contain" />
       </div>
-      <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-cognac" style={{ left: `${split}%` }} />
+      <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-brand" style={{ left: `${split}%` }} />
       <span className="absolute top-3 left-3 rounded-sm bg-ink/80 px-2 py-1 text-xs">Before</span>
       <span className="absolute top-3 right-3 rounded-sm bg-ink/80 px-2 py-1 text-xs">After</span>
       <input
@@ -26,14 +26,11 @@ function BeforeAfter({ item }: { item: GalleryItem }) {
         value={split}
         onChange={(event) => setSplit(Number(event.target.value))}
         aria-label="Compare before and after"
-        className="absolute inset-x-6 bottom-4 accent-cognac"
+        className="absolute inset-x-6 bottom-4 accent-brand"
       />
     </div>
   );
 }
-
-// A repeating rhythm of tall and wide tiles that fills a dense four-column grid.
-const spans = ["md:col-span-2 md:row-span-2", "", "md:row-span-2", "", "md:col-span-2", "", ""];
 
 export function Gallery({ items }: { items: GalleryItem[] }) {
   const [filter, setFilter] = useState("");
@@ -55,22 +52,25 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
           ))}
         </div>
       )}
-      <ul className="grid auto-rows-[11rem] grid-flow-dense grid-cols-2 gap-2 sm:auto-rows-[15rem] sm:gap-3 md:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
         {shown.map((item, i) => (
-          <li key={item.id} className={spans[i % spans.length]}>
+          <li key={item.id} className="aspect-4/5">
             <button
               type="button"
               onClick={() => setOpen(i)}
               className="group relative block size-full overflow-hidden rounded-sm text-left outline-none focus-visible:ring-3 focus-visible:ring-ring"
             >
-              <Image src={item.image} alt="" fill sizes="50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+              <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 23vw, (min-width: 768px) 32vw, 48vw" className="object-cover object-[50%_62%] transition-transform duration-700 ease-out group-hover:scale-105" />
               <span className="absolute inset-0 bg-linear-to-t from-ink/80 to-transparent to-50% transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white transition-opacity sm:p-4 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
-                <span className="text-sm font-medium sm:text-base">{item.title}</span>
+                <span>
+                  <span className="block text-sm font-semibold sm:text-base">{item.title}</span>{" "}
+                  <span className="block text-xs text-silver sm:text-sm">{item.description}</span>
+                </span>
                 <Expand className="hidden size-4 shrink-0 sm:block" aria-hidden="true" />
               </span>
               {item.beforeImage && (
-                <span className="absolute top-3 left-3 rounded-sm bg-cognac px-2 py-1 text-xs font-medium text-ink">Before and after</span>
+                <span className="absolute top-3 left-3 rounded-sm bg-brand px-2 py-1 text-xs font-medium text-ink">Before and after</span>
               )}
             </button>
           </li>
@@ -88,10 +88,11 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             }}
           >
             <div className="relative mt-12 min-h-0 flex-1">
+              <p className="absolute inset-0 grid place-items-center text-muted-foreground">Loading photo…</p>
               {current.beforeImage ? (
                 <BeforeAfter key={current.id} item={current} />
               ) : (
-                <Image key={current.id} src={current.image} alt={current.title} fill sizes="96vw" className="object-contain" />
+                <Image key={current.id} src={current.image} alt={current.title} fill sizes="96vw" className="bg-ink object-contain opacity-0 transition-opacity data-loaded:opacity-100" onLoad={(event) => (event.currentTarget.dataset.loaded = "")} />
               )}
             </div>
             <div className="flex items-center justify-between gap-4 p-4 sm:px-6">

@@ -1,4 +1,4 @@
-/** Creates the tables and, on a new database, inserts the draft starter catalogue. */
+/** Creates the tables and, on a new database, inserts the starting content. */
 import { randomUUID } from "node:crypto";
 import { db } from "../lib/db/client.ts";
 import { schema } from "../lib/db/schema.ts";
@@ -42,12 +42,12 @@ if (rows.length === 0) {
           sort,
         }),
       ),
-      ...seedGallery.map((g, sort) => insert("gallery", { ...g, kind: "inspiration", sort })),
+      ...seedGallery.map((g, sort) => insert("gallery", { ...g, sort })),
       { sql: "INSERT INTO meta (key, value) VALUES ('seeded', ?)", args: [now] },
     ],
     "write",
   );
-  console.log("Database created with draft starter content.");
+  console.log("Database created with starting content.");
 } else {
   console.log("Database is up to date.");
 }

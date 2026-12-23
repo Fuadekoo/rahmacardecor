@@ -13,7 +13,7 @@ export async function Header() {
   return (
     <>
       {SHOW_DRAFTS && (
-        <aside aria-label="Preview notice" className="bg-cognac px-4 py-1.5 text-center text-sm font-medium text-ink">
+        <aside aria-label="Preview notice" className="bg-brand px-4 py-1.5 text-center text-sm font-medium text-ink">
           Preview: this site is showing unconfirmed draft content.
         </aside>
       )}
@@ -27,7 +27,7 @@ export async function Header() {
           </nav>
           <div className="hidden items-center gap-6 lg:flex">
             {business.phone && (
-              <a href={phoneHref(business.phone)} className="flex items-center gap-2 text-[0.9375rem] font-medium hover:text-cognac">
+              <a href={phoneHref(business.phone)} className="flex items-center gap-2 text-[0.9375rem] font-medium hover:text-brand">
                 <Phone className="size-4" aria-hidden="true" /> {business.phone}
               </a>
             )}

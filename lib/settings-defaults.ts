@@ -1,71 +1,68 @@
 import type { Settings } from "./types.ts";
 
 /**
- * Starting copy for the site. Facts the business has not supplied (contact
- * details, address, hours, history) are deliberately blank: pages leave blank
- * fields out, and the admin dashboard lists them as still to be completed.
+ * Starting content. Contact details, hours and studio facts come from the
+ * business's existing website (rahmacardecor.com). Anything not published
+ * there is deliberately blank: pages leave blank fields out, and the admin
+ * dashboard lists them as still to be completed.
  */
 export const defaultSettings: Settings = {
   business: {
     name: "Rahma Car Decor",
-    tagline: "Car accessories, decoration and customization",
+    tagline: "Car wraps, PPF, tint and interiors in Addis Ababa",
     description:
-      "Car accessories, interior and exterior decoration, and professional customization from Rahma Car Decor.",
-    phone: "",
-    whatsapp: "",
+      "Car decoration and protection studio in Addis Ababa, Ethiopia: paint protection film, vinyl wraps, window tint, ceramic coating, detailing, leather upholstery and car accessories.",
+    phone: "+251 912 200 999",
+    whatsapp: "+251 941 569 921",
     email: "",
     address: "",
-    city: "",
-    country: "",
+    city: "Addis Ababa",
+    country: "Ethiopia",
     mapQuery: "",
-    hours: [],
+    hours: [{ label: "Monday to Saturday", value: "8:00 to 19:00" }],
     currency: "",
     facebook: "",
-    instagram: "",
-    tiktok: "",
+    instagram: "https://www.instagram.com/rahma__decor01",
+    tiktok: "https://www.tiktok.com/@rahmacardecor",
     telegram: "",
     youtube: "",
   },
   home: {
     heroTitle: "Transform your drive. Elevate your style.",
     heroText:
-      "Quality car accessories, premium decoration and professional customization, chosen for your car and fitted with care.",
-    heroImage: "/images/cockpit-leather-shifter.jpg",
-    whyTitle: "Your car deserves more than one-size-fits-all",
+      "Paint protection film, wraps, window tint and cabin work, finished under the lights of our studio in Addis Ababa.",
+    heroImage: "/images/work/lexus-wrap-tint-2.webp",
+    whyTitle: "Your car, in careful hands",
     why: [
       {
-        label: "Matched to your car",
-        value:
-          "Tell us the make, model and year. We talk through what fits before you spend anything.",
+        label: "Work you can see",
+        value: "Every car in our gallery was finished in our own studio. Browse them before you decide.",
       },
       {
-        label: "Accessories and fitting together",
-        value:
-          "Choose the part and have it installed in the same place, so one team answers for the result.",
+        label: "Checked before we start",
+        value: "We assess the condition of the paint first, then recommend the package that suits it.",
       },
       {
-        label: "Finish comes first",
-        value:
-          "Straight seams, clean edges and hidden wiring. The details you touch every day get the most attention.",
+        label: "Inside and out, one studio",
+        value: "Protection, wraps and tint in the exterior bay. Leather, Alcantara and trim in the interior bay.",
       },
       {
-        label: "Straight answers",
-        value:
-          "Send a message with your question and get a clear reply on options, price and timing.",
+        label: "Checked before it leaves",
+        value: "Every car goes through a quality check under the studio lights before you collect it.",
       },
     ],
-    introTitle: "Built around the way you drive",
+    introTitle: "One studio for the whole car",
     introText:
-      "Rahma Car Decor brings accessories, decoration and customization together under one roof. Some customers come in for a set of floor mats. Others want the whole cabin rethought. Either way we start with the same question: what should it feel like when you open the door?",
-    introImage: "/images/perforated-seat-piping.jpg",
+      "Rahma Car Decor is a car decoration and protection studio in Addis Ababa. We protect paint, change colours, darken glass and rebuild cabins.\n\nIt starts with a conversation about what you want for the look and protection of your car.",
+    introImage: "/images/work/lexus-wrap-tint.webp",
     ctaTitle: "Tell us what you drive",
     ctaText:
-      "Send your car's make, model and year with what you have in mind. A photo helps too. We'll come back with options.",
+      "Send your car's make, model and year with what you have in mind. A photo helps too. We reply during studio hours, Monday to Saturday.",
   },
   about: {
-    title: "We care about the part of the car you actually live in",
+    title: "The studio behind the finish",
     overview:
-      "Rahma Car Decor supplies car accessories and carries out interior and exterior decoration, installation and customization.\n\nA car leaves the factory made for everybody. Our work is the step after that: the covers, trim, lighting and finishing touches that make it yours.",
+      "Rahma Car Decor is a car decoration and protection studio in Addis Ababa. Paint protection film, wraps, tint and polish happen in the exterior bay. Leather, Alcantara and cabin work happen in the interior bay.\n\nEvery car in our gallery was finished here.",
     story: "",
     mission:
       "To help every driver enjoy their car more, with accessories worth buying and workmanship worth showing.",
@@ -86,7 +83,7 @@ export const defaultSettings: Settings = {
       },
     ],
     quality:
-      "Quality shows in the places people forget to look: the underside of a seat cover, the cable behind a panel, the edge of a trim piece. We check those first, because they decide whether a finish still looks right after months of daily driving.",
-    image: "/images/cognac-rear-bench.jpg",
+      "Quality shows in the places people forget to look: the edge of a wrap, the corner of a tinted window, the seam on a seat. We check those before a car leaves, because they decide whether a finish still looks right after months of daily driving.",
+    image: "/images/work/mercedes-ppf-tint-polish-2.webp",
   },
 };

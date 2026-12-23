@@ -12,7 +12,7 @@ import { generalMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Rahma Car Decor about car accessories, decoration, installation and customization.",
+  description: "Contact Rahma Car Decor in Addis Ababa about wraps, paint protection film, window tint, interiors and accessories.",
   path: "/contact",
 });
 
@@ -24,20 +24,20 @@ async function PrefilledForm({ searchParams }: Pick<PageProps<"/contact">, "sear
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const { business } = await getSettings();
   const address = [business.address, business.city, business.country].filter(Boolean).join(", ");
-  const mapQuery = business.mapQuery || address;
+  const mapQuery = business.mapQuery || (business.address && address);
   const socials = socialLinks(business);
   const missing = [
     !business.whatsapp && "WhatsApp number",
     !business.phone && "phone number",
-    !address && "address",
+    !business.address && "street address or map location",
     business.hours.length === 0 && "opening hours",
     socials.length === 0 && "social media links",
   ].filter(Boolean);
 
   const details = [
-    business.phone && { label: "Phone", body: <a href={phoneHref(business.phone)} className="hover:text-cognac-deep hover:underline">{business.phone}</a> },
+    business.phone && { label: "Phone", body: <a href={phoneHref(business.phone)} className="hover:text-brand-deep hover:underline">{business.phone}</a> },
     business.whatsapp && { label: "WhatsApp", body: business.whatsapp },
-    business.email && { label: "Email", body: <a href={`mailto:${business.email}`} className="break-all hover:text-cognac-deep hover:underline">{business.email}</a> },
+    business.email && { label: "Email", body: <a href={`mailto:${business.email}`} className="break-all hover:text-brand-deep hover:underline">{business.email}</a> },
     address && { label: "Address", body: address },
     business.hours.length > 0 && {
       label: "Opening hours",
@@ -54,7 +54,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       body: (
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {socials.map(({ href, label }) => (
-            <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-cognac decoration-2 underline-offset-4">{label}</a></li>
+            <li key={href}><a href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-brand decoration-2 underline-offset-4">{label}</a></li>
           ))}
         </ul>
       ),
@@ -85,7 +85,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             <dl className="space-y-6">
               {details.map(({ label, body }) => (
                 <div key={label} className="border-t pt-5">
-                  <dt className="text-sm font-semibold text-cognac-deep">{label}</dt>
+                  <dt className="text-sm font-semibold text-brand-deep">{label}</dt>
                   <dd className="mt-1.5 text-lg">{body}</dd>
                 </div>
               ))}

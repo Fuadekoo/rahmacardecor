@@ -23,7 +23,7 @@ export default async function AboutPage() {
       <section className="section-y">
         <div className="wrap-page grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div className="relative aspect-3/2 overflow-hidden rounded-sm lg:aspect-auto lg:min-h-[34rem]">
-            <Image src={about.image} alt="" fill preload sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" />
+            <Image src={about.image} alt="" fill preload sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-[50%_62%]" />
           </div>
           <div className="self-center">
             <h2 className="display text-3xl sm:text-4xl">Who we are</h2>
@@ -48,7 +48,7 @@ export default async function AboutPage() {
             ([title, text]) =>
               text && (
                 <div key={title}>
-                  <h2 className="font-semibold text-cognac-deep">{title}</h2>
+                  <h2 className="font-semibold text-brand-deep">{title}</h2>
                   <p className="display mt-4 text-2xl leading-snug! sm:text-3xl">{text}</p>
                 </div>
               ),

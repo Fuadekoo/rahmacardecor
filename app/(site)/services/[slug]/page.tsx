@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: Props) {
           description: service.summary || service.description,
           image: service.image ? absoluteUrl(service.image) : undefined,
           url: absoluteUrl(`/services/${service.slug}`),
-          provider: { "@type": "AutoPartsStore", "@id": absoluteUrl("/#business"), name: "Rahma Car Decor" },
+          provider: { "@type": "AutoBodyShop", "@id": absoluteUrl("/#business"), name: "Rahma Car Decor" },
         }}
       />
       <PageHeader title={service.name}>{service.summary}</PageHeader>
@@ -65,7 +65,7 @@ export default async function ServicePage({ params }: Props) {
                 <ul className="mt-4 space-y-3">
                   {service.benefits.map((benefit) => (
                     <li key={benefit} className="flex gap-3">
-                      <Check className="mt-0.5 size-5 shrink-0 text-cognac-deep" aria-hidden="true" /> {benefit}
+                      <Check className="mt-0.5 size-5 shrink-0 text-brand-deep" aria-hidden="true" /> {benefit}
                     </li>
                   ))}
                 </ul>
