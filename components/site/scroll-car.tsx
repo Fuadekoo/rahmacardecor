@@ -24,7 +24,7 @@ export function ScrollCar() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-6 overflow-hidden">
       <div className="scroll-car-line absolute inset-x-0 bottom-0"><div className="stitch" /></div>
       <div className="scroll-car absolute inset-0">
-        <svg viewBox="30 18 570 202" className="absolute bottom-[3px] left-0 h-5 w-14">
+        <svg viewBox="30 18 570 202" className="absolute bottom-[3px] left-0 h-[17px] w-12">
           <path d={BODY} fill="var(--brand)" />
           <path d="M45 162H590L588 178H46Z" fill="#26292c" />
           <path d={GLASS} fill="#0b0d0f" />
