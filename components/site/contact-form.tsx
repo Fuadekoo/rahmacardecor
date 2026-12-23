@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, type ReactElement } from "react";
+import { useActionState, useEffect, useRef, type ReactElement } from "react";
 import { sendInquiry, type InquiryState } from "@/app/(site)/contact/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,8 +19,16 @@ function Field({ id, label, error, optional, children }: { id: string; label: st
   );
 }
 
-export function ContactForm({ topic }: { topic: string }) {
+export function ContactForm() {
   const [state, action, pending] = useActionState<InquiryState, FormData>(sendInquiry, { status: "idle" });
+  const topic = useRef<HTMLInputElement>(null);
+
+  // Read here, not on the server, so the page has one form from the start and
+  // nothing typed early is lost to a second copy streaming in.
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("topic");
+    if (asked && topic.current && !topic.current.value) topic.current.value = asked.slice(0, 120);
+  }, []);
 
   if (state.status === "sent") {
     return (
@@ -36,7 +44,7 @@ export function ContactForm({ topic }: { topic: string }) {
     );
   }
 
-  const values = state.status === "error" ? state.values : { name: "", phone: "", email: "", vehicle: "", topic, message: "" };
+  const values = state.status === "error" ? state.values : { name: "", phone: "", email: "", vehicle: "", topic: "", message: "" };
   const errors = state.status === "error" ? state.errors : {};
   const props = (name: keyof typeof values) => ({
     id: name,
@@ -56,7 +64,7 @@ export function ContactForm({ topic }: { topic: string }) {
       <Field id="email" label="Email" error={errors.email} optional><Input {...props("email")} type="email" autoComplete="email" /></Field>
       <Field id="vehicle" label="Your car" error={errors.vehicle} optional><Input {...props("vehicle")} placeholder="Make, model and year" /></Field>
       <div className="sm:col-span-2">
-        <Field id="topic" label="What is it about?" error={errors.topic} optional><Input {...props("topic")} placeholder="Seat covers, lighting, a full interior…" /></Field>
+        <Field id="topic" label="What is it about?" error={errors.topic} optional><Input {...props("topic")} ref={topic} placeholder="Seat covers, lighting, a full interior…" /></Field>
       </div>
       <div className="sm:col-span-2">
         <Field id="message" label="Message" error={errors.message}><Textarea {...props("message")} rows={6} required /></Field>

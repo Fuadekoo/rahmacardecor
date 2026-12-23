@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
 import { socialLinks } from "@/components/site/footer";
 import { PageHeader, ToConfirm } from "@/components/site/page-parts";
@@ -17,12 +16,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-async function PrefilledForm({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
-  const { topic } = await searchParams;
-  return <ContactForm topic={typeof topic === "string" ? topic.slice(0, 120) : ""} />;
-}
-
-export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+export default async function ContactPage() {
   const { business } = await getSettings();
   const address = [business.address, business.city, business.country].filter(Boolean).join(", ");
   const mapQuery = business.mapQuery || (business.address && address);
@@ -70,9 +64,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       <div className="wrap-page section-y grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
         <section>
           <h2 className="display mb-8 text-3xl">Send a message</h2>
-          <Suspense fallback={<ContactForm topic="" />}>
-            <PrefilledForm searchParams={searchParams} />
-          </Suspense>
+          <ContactForm />
         </section>
         <section className="space-y-8">
           {business.whatsapp && (
