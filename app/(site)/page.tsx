@@ -6,6 +6,7 @@ import { ProductCard, productGrid, ServiceTile } from "@/components/site/cards";
 import { CategoryIndex } from "@/components/site/category-index";
 import { ContactBand } from "@/components/site/contact-band";
 import { JsonLd } from "@/components/site/json-ld";
+import { LogoFilm } from "@/components/site/logo-film";
 import { Paragraphs, ToConfirm } from "@/components/site/page-parts";
 import { Seam, Stitch } from "@/components/site/stitch";
 import { Button } from "@/components/ui/button";
@@ -70,7 +71,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={businessJsonLd(business)} />
 
-      <section className="on-ink relative isolate flex min-h-[min(calc(100svh-4.5rem),54rem)] flex-col justify-end overflow-hidden">
+      <section className="on-ink relative isolate flex min-h-[min(calc(100svh-5rem),54rem)] flex-col justify-end overflow-hidden">
         <div className="absolute inset-x-0 top-0 -z-10 h-[52%] overflow-hidden lg:left-auto lg:h-full lg:w-[54%]">
           <Image src={home.heroImage} alt="" fill preload sizes="(min-width: 1024px) 54vw, 100vw" className="lights-on object-cover object-[50%_68%] lg:object-[50%_55%]" />
           <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:bg-linear-to-r lg:via-ink/40 lg:via-30% lg:to-60%" />
@@ -93,6 +94,10 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section aria-label="Logo film" className="on-ink pt-10 lg:pt-16">
+        <LogoFilm />
       </section>
 
       {categories.length > 0 && (

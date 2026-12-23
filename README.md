@@ -22,7 +22,7 @@ Services, gallery projects and contact details came from the existing rahmacarde
 | `SHOW_DRAFT_CONTENT` | Visitors see | Search engines |
 | --- | --- | --- |
 | `false` or unset | Published items only | Allowed |
-| `true` | Drafts too, with a preview banner and "To confirm" notes | Blocked |
+| `true` | Drafts too, with "To confirm" notes | Blocked |
 
 The setting is read at build time: rebuild after changing it.
 
