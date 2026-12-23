@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   // Serverless hosts only ship traced files. Without a hosted database, the one
   // created during the build goes along so public pages can still be read.
-  outputFileTracingIncludes: { "/*": ["./data/rahma.db", "./node_modules/@libsql/linux-*/**/*"] },
+  outputFileTracingIncludes: { "/*": ["./data/rahma.db"] },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
