@@ -1,26 +1,149 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-steel: var(--steel);
+  --color-silver: var(--silver);
+  --color-mist: var(--mist);
+  --color-cognac: var(--cognac);
+  --color-cognac-deep: var(--cognac-deep);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --ink: #121315;
+  --graphite: #1d1f22;
+  --steel: #5d646b;
+  --silver: #b9bfc5;
+  --mist: #f1f3f4;
+  --cognac: #c97b3d;
+  --cognac-deep: #8f4c1c;
+
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: #e6e9eb;
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: var(--steel);
+  --accent: var(--cognac);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --border: #d9dde0;
+  --input: #aab1b7;
+  --ring: var(--cognac);
+  --radius: 0.25rem;
+}
+
+/* Charcoal surfaces: the same components, re-toned. */
+.on-ink {
+  --background: var(--ink);
+  --foreground: #f5f6f7;
+  --card: var(--graphite);
+  --card-foreground: #f5f6f7;
+  --popover: var(--graphite);
+  --popover-foreground: #f5f6f7;
+  --primary: #f5f6f7;
+  --primary-foreground: var(--ink);
+  --secondary: #2b2e32;
+  --secondary-foreground: #f5f6f7;
+  --muted: #26292c;
+  --muted-foreground: #a9b0b7;
+  --border: #33373b;
+  --input: #5a6067;
+  --cognac-deep: #dd9558;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--cognac); color: var(--ink); }
+}
+
+/* Wide cut of Archivo, like the lettering on a boot lid. */
+@utility display {
+  font-stretch: 118%;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+@utility wrap-page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+/* Brand signature: a row of slanted contrast stitching where two panels meet. */
+@utility stitch {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--cognac) 0 11px, transparent 11px 18px);
+  transform: skewX(-32deg);
+}
+
+@keyframes sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes rise { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .sew-in { animation: sew 1.4s 0.35s cubic-bezier(0.5, 0, 0.2, 1) both; }
+
+  @supports (animation-timeline: view()) {
+    .sew-on-scroll {
+      animation: sew linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
