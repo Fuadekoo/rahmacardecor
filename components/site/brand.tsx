@@ -14,10 +14,10 @@ export function BrandMark({ className }: { className?: string }) {
 
 export function Brand({ onClick }: { onClick?: () => void }) {
   return (
-    <Link href="/" onClick={onClick} className="flex shrink-0 items-center gap-3" aria-label="Rahma Car Decor home">
+    <Link href="/" onClick={onClick} className="flex shrink-0 items-center gap-3">
       <BrandMark />
       <span className="leading-none">
-        <span className="display block text-xl">Rahma</span>
+        <span className="display block text-xl">Rahma</span>{" "}
         <span className="mt-0.5 block text-[0.8125rem] text-silver">Car Decor</span>
       </span>
     </Link>

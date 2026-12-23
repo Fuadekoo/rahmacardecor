@@ -8,7 +8,7 @@ export async function ContactBand() {
   const { home } = await getSettings();
   return (
     <section className="bg-cognac text-ink">
-      <Seam />
+      <div className="[--stitch:var(--ink)]"><Seam /></div>
       <div className="wrap-page grid items-end gap-8 py-20 lg:grid-cols-[1fr_auto] lg:py-24">
         <div>
           <h2 className="display text-4xl sm:text-5xl lg:text-6xl">{home.ctaTitle}</h2>

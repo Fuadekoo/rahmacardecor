@@ -57,7 +57,7 @@ export const defaultSettings: Settings = {
     introTitle: "Built around the way you drive",
     introText:
       "Rahma Car Decor brings accessories, decoration and customization together under one roof. Some customers come in for a set of floor mats. Others want the whole cabin rethought. Either way we start with the same question: what should it feel like when you open the door?",
-    introImage: "/images/upholstery-sewing.jpg",
+    introImage: "/images/perforated-seat-piping.jpg",
     ctaTitle: "Tell us what you drive",
     ctaText:
       "Send your car's make, model and year with what you have in mind. A photo helps too. We'll come back with options.",

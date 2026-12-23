@@ -123,7 +123,7 @@
 /* Brand signature: a row of slanted contrast stitching where two panels meet. */
 @utility stitch {
   height: 3px;
-  background: repeating-linear-gradient(90deg, var(--cognac) 0 11px, transparent 11px 18px);
+  background: repeating-linear-gradient(90deg, var(--stitch, var(--cognac)) 0 11px, transparent 11px 18px);
   transform: skewX(-32deg);
 }
 

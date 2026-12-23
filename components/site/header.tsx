@@ -13,9 +13,9 @@ export async function Header() {
   return (
     <>
       {SHOW_DRAFTS && (
-        <p className="bg-cognac px-4 py-1.5 text-center text-sm font-medium text-ink">
+        <aside aria-label="Preview notice" className="bg-cognac px-4 py-1.5 text-center text-sm font-medium text-ink">
           Preview: this site is showing unconfirmed draft content.
-        </p>
+        </aside>
       )}
       <header className="on-ink sticky top-0 z-40 border-b border-white/10">
         <div className="wrap-page flex h-18 items-center justify-between gap-8">

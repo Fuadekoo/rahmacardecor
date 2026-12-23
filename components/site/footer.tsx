@@ -41,8 +41,8 @@ export async function Footer() {
   return (
     <footer className="on-ink">
       <Seam />
-      <div className="wrap-page grid gap-12 pt-20 pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr_1.2fr]">
-        <div>
+      <div className="wrap-page grid grid-cols-2 gap-x-6 gap-y-12 pt-20 pb-12 lg:grid-cols-[1.6fr_1fr_1.2fr_1.2fr]">
+        <div className="max-lg:col-span-2">
           <BrandMark className="size-12" />
           <p className="display mt-5 text-2xl">{business.name}</p>
           <p className="mt-2 max-w-xs text-muted-foreground">{business.tagline}</p>
