@@ -26,7 +26,7 @@ if (!(await isSeeded("seeded"))) {
   await db.batch(
     [
       ...seedCategories.map((c, sort) =>
-        insert("categories", { ...c, id: categoryIds.get(c.slug)!, sort }),
+        insert("categories", { ...c, id: categoryIds.get(c.slug)!, status: "published", sort }),
       ),
       ...seedProducts.map(({ category, images, specs, featured, ...p }, sort) =>
         insert("products", {
@@ -35,6 +35,7 @@ if (!(await isSeeded("seeded"))) {
           images: JSON.stringify(images),
           specs: JSON.stringify(specs),
           featured: Number(featured ?? false),
+          status: "published",
           sort,
         }),
       ),

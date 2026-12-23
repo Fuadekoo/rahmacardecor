@@ -59,7 +59,7 @@ export async function sendInquiry(_: InquiryState, formData: FormData): Promise<
     });
   } catch (error) {
     console.error("Saving an inquiry failed", error);
-    return { status: "error", message: "Your message wasn't sent because of a problem on our side. Try again in a moment.", errors: {}, values };
+    return { status: "error", message: "Your message wasn't sent because of a problem on our side. Please call us or use WhatsApp instead.", errors: {}, values };
   }
 
   const { business } = await getSettings();

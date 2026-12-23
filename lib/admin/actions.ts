@@ -8,7 +8,7 @@ import sharp from "sharp";
 import { verifyPassword } from "../auth/password.ts";
 import { endSession, requireAdmin, startSession } from "../auth/session.ts";
 import { CONTENT_TAG } from "../content.ts";
-import { db } from "../db/client.ts";
+import { db, dbIsReadOnly } from "../db/client.ts";
 import { clientIp, withinLimit } from "../rate-limit.ts";
 import { isResource, isSettingsKey, resources, settingsForms } from "./resources.ts";
 import { parseFields, slugify, type FieldErrors } from "./validation.ts";
@@ -18,6 +18,8 @@ export type FormResult = { ok: boolean; message: string; errors?: FieldErrors };
 const invalid = (errors: FieldErrors): FormResult => ({ ok: false, message: "Check the highlighted fields.", errors });
 
 export async function login(_: string | null, formData: FormData): Promise<string | null> {
+  if (dbIsReadOnly) return "Connect an online database first: set DATABASE_URL and DATABASE_AUTH_TOKEN in Vercel, then redeploy.";
+
   const email = String(formData.get("email") ?? "").trim().toLowerCase().slice(0, 200);
   const password = String(formData.get("password") ?? "").slice(0, 500);
 

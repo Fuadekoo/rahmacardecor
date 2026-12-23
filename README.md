@@ -17,7 +17,7 @@ The site is at http://localhost:3000 and the admin at http://localhost:3000/admi
 
 ## Drafts and preview
 
-Services, gallery projects and contact details came from the existing rahmacardecor.com and start **published**. Product categories and products are unconfirmed suggestions with stock photos, so they start as **drafts**.
+Services, gallery projects and contact details came from the existing rahmacardecor.com and start **published**. Product categories and products are suggestions with stock photos. A new database publishes them too, so correct or delete anything you do not sell. Branches start as **drafts**.
 
 | `SHOW_DRAFT_CONTENT` | Visitors see | Search engines |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The setting is read at build time: rebuild after changing it.
 ## Hosting
 
 - **Server with a disk** (VPS, Docker volume): the default SQLite file at `data/rahma.db` works. Back up the `data` folder, which also holds uploaded photos.
-- **Serverless** (Vercel and similar): the disk is not kept, so create a hosted libSQL database such as Turso and set `DATABASE_URL` and `DATABASE_AUTH_TOKEN`.
+- **Serverless** (Vercel and similar): the disk is read-only. Without a hosted database the public pages show the starting content, but the admin and the contact form cannot save. Create a hosted libSQL database such as Turso, set `DATABASE_URL` and `DATABASE_AUTH_TOKEN`, and redeploy.
 
 Serve the site over HTTPS: the admin session cookie requires it in production. Rate limits use `X-Forwarded-For`, so make sure your proxy sets that header.
 
