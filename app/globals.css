@@ -128,13 +128,46 @@
 }
 
 @keyframes sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* The studio lights flicker, then come on. */
+@keyframes lights-on {
+  0%, 12% { filter: brightness(0.12); }
+  16% { filter: brightness(0.7); }
+  20%, 30% { filter: brightness(0.18); }
+  36% { filter: brightness(0.85); }
+  42% { filter: brightness(0.4); }
+  100% { filter: brightness(1); }
+}
+@keyframes settle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes ring { from { transform: scale(1); opacity: 0.6; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes pop { 0% { scale: 0.97; } 55% { scale: 1.02; } 100% { scale: 1; } }
 @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } to { opacity: 1; translate: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .rise-in { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise-in-1 { animation-delay: 0.1s; }
+  .rise-in-2 { animation-delay: 0.45s; }
+  .rise-in-3 { animation-delay: 0.6s; }
+  .lights-on { animation: lights-on 1.5s linear both, settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pop-in { animation: pop 0.5s ease-out; }
+  .ring-twice::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: inherit;
+    opacity: 0;
+    animation: ring 1.3s 2.5s ease-out 2;
+  }
   .sew-in { animation: sew 1.4s 0.35s cubic-bezier(0.5, 0, 0.2, 1) both; }
 
+  /* Browsers without scroll-driven animation simply show the content. */
   @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(55%, 22rem);
+    }
     .sew-on-scroll {
       animation: sew linear both;
       animation-timeline: view();
@@ -145,5 +178,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .animate-spin, .animate-pulse { animation: none; }
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

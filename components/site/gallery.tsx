@@ -54,7 +54,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       )}
       <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
         {shown.map((item, i) => (
-          <li key={item.id} className="aspect-4/5">
+          <li key={item.id} className="reveal aspect-4/5">
             <button
               type="button"
               onClick={() => setOpen(i)}

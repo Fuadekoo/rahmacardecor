@@ -10,7 +10,7 @@ export const productGrid = "grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:
 export async function ProductCard({ product }: { product: Product }) {
   const { business } = await getSettings();
   return (
-    <article className="group relative">
+    <article className="reveal group relative">
       <div className="relative aspect-4/5 overflow-hidden rounded-sm bg-muted">
         {product.images[0] && (
           <Image
@@ -42,7 +42,7 @@ export async function ProductCard({ product }: { product: Product }) {
 
 export function ServiceTile({ service, className, sizes }: { service: Service; className?: string; sizes: string }) {
   return (
-    <article className={cn("group on-ink relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-sm", className)}>
+    <article className={cn("reveal group on-ink relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-sm", className)}>
       {service.image && (
         <Image
           src={service.image}

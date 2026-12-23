@@ -32,7 +32,7 @@ export default async function ServicesPage() {
         ) : (
           <ul className="space-y-16 lg:space-y-28">
             {services.map((service, i) => (
-              <li key={service.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
+              <li key={service.id} className="reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
                 <Link href={`/services/${service.slug}`} tabIndex={-1} aria-hidden="true" className={cn("group relative aspect-3/2 overflow-hidden rounded-sm bg-mist", i % 2 === 1 && "lg:order-2")}>
                   {service.image && (
                     <Image src={service.image} alt="" fill preload={i === 0} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-103" />

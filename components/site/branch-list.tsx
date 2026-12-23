@@ -62,7 +62,7 @@ export function BranchList({ branches, orderLabel, compact = false }: { branches
           const nearest = km !== null && i === 0;
           const address = [branch.address, branch.city].filter(Boolean).join(", ");
           return (
-            <li key={branch.id} className={cn("flex flex-col rounded-sm border bg-card p-5 sm:p-6", nearest && "border-brand ring-2 ring-brand")}>
+            <li key={branch.id} className={cn("flex flex-col rounded-sm border bg-card p-5 sm:p-6", nearest && "pop-in border-brand ring-2 ring-brand")}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="display text-xl">{branch.name}</h3>
                 {nearest && <span className="shrink-0 rounded-sm bg-brand px-2 py-1 text-xs font-semibold text-ink">Nearest to you</span>}
