@@ -30,6 +30,7 @@ export const mainNav = [
   { href: "/products", label: "Products" },
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Our Work" },
+  { href: "/branches", label: "Branches" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;

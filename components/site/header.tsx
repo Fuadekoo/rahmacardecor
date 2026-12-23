@@ -20,7 +20,7 @@ export async function Header() {
       <header className="on-ink sticky top-0 z-40 border-b border-white/10">
         <div className="wrap-page flex h-18 items-center justify-between gap-8">
           <Brand />
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-9">
             <Suspense fallback={<StaticNavLinks />}>
               <NavLinks />
             </Suspense>

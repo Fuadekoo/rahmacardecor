@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getSettings, SHOW_DRAFTS } from "@/lib/content";
 import { db } from "@/lib/db/client";
 
-const countAll = ["products", "categories", "services", "gallery", "testimonials"] as const;
+const countAll = ["products", "categories", "services", "gallery", "branches", "testimonials"] as const;
 
 export default async function OverviewPage() {
   await requireAdmin();
@@ -24,6 +24,7 @@ export default async function OverviewPage() {
   const checklist = [
     { done: !!business.whatsapp, label: "Add your WhatsApp number", href: "/admin/settings/business" },
     { done: !!business.phone, label: "Add your phone number", href: "/admin/settings/business" },
+    { done: published.branches > 0, label: "Add map pins and publish your branches", href: "/admin/branches" },
     { done: !!(business.address || business.mapQuery), label: "Add your street address or map location", href: "/admin/settings/business" },
     { done: business.hours.length > 0, label: "Add your opening hours", href: "/admin/settings/business" },
     { done: !!business.currency, label: "Set the currency for prices", href: "/admin/settings/business" },

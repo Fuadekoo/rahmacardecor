@@ -5,7 +5,7 @@
  */
 export type FieldType =
   | "text" | "textarea" | "slug" | "select" | "category" | "number" | "price"
-  | "checkbox" | "image" | "images" | "lines" | "pairs" | "url" | "email" | "phone" | "currency";
+  | "checkbox" | "image" | "images" | "lines" | "pairs" | "url" | "email" | "phone" | "currency" | "coordinates";
 
 export interface Field {
   name: string;
@@ -79,6 +79,21 @@ export const resources = {
       { name: "category", label: "Filter group", type: "text", help: "For example Interior, Exterior or Lighting." },
       { name: "image", label: "Photo", type: "image", required: true },
       { name: "beforeImage", label: "“Before” photo", type: "image", help: "Add one to show a before and after slider." },
+      sort, status,
+    ],
+  },
+  branches: {
+    title: "Branches", singular: "branch", heading: "name",
+    intro: "Customers choose a branch when they order. Add a map pin to each one so they can find the nearest.",
+    fields: [
+      { name: "name", label: "Branch name", type: "text", required: true, help: "Usually the area, for example Bole Michael." },
+      { name: "address", label: "Street address", type: "text" },
+      { name: "landmark", label: "How to find it", type: "text", help: "A landmark, building or floor." },
+      { name: "city", label: "City", type: "text" },
+      { name: "coordinates", label: "Map pin", type: "coordinates", help: "In Google Maps, right-click the shop and click the numbers at the top to copy them. Paste them here." },
+      { name: "phone", label: "Phone number", type: "phone", help: "Include the country code." },
+      { name: "whatsapp", label: "WhatsApp number for orders", type: "phone", help: "Leave blank to use the main WhatsApp number." },
+      { name: "hours", label: "Opening hours", type: "pairs", help: "One per line, for example “Monday to Saturday: 8:00 to 19:00”." },
       sort, status,
     ],
   },

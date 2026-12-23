@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseCoordinates } from "../branches.ts";
 import type { Pair } from "../types.ts";
 import type { Field } from "./resources.ts";
 
@@ -56,6 +57,8 @@ function fieldSchema(field: Field): z.ZodType {
       return text.pipe(optional(z.email("Enter a valid email address.")));
     case "phone":
       return text.pipe(optional(z.string().regex(/^\+[\d\s()-]{8,20}$/, "Start with + and the country code.")));
+    case "coordinates":
+      return text.refine((v) => v === "" || parseCoordinates(v) !== null, "Paste two numbers with a comma between them, as Google Maps copies them.");
     case "currency":
       return text.toUpperCase().pipe(optional(z.string().regex(/^[A-Z]{3}$/, "Use a three-letter code, such as USD.")));
   }

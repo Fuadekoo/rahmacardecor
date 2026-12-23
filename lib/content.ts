@@ -1,8 +1,9 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { parseCoordinates } from "./branches.ts";
 import { db } from "./db/client.ts";
 import { defaultSettings } from "./settings-defaults.ts";
-import type { Category, GalleryItem, Product, Service, Settings, Testimonial } from "./types.ts";
+import type { Branch, Category, GalleryItem, Product, Service, Settings, Testimonial } from "./types.ts";
 
 /** One tag covers all public content: every admin change expires it. */
 export const CONTENT_TAG = "content";
@@ -127,4 +128,20 @@ export async function getTestimonials(): Promise<Testimonial[]> {
        WHERE ${visible("testimonials")} ORDER BY sort, createdAt DESC`,
     )
   ).map((row) => ({ ...row }));
+}
+
+type BranchRow = Omit<Branch, "hours" | "location"> & { hours: string; coordinates: string };
+
+export async function getBranches(): Promise<Branch[]> {
+  "use cache";
+  cached();
+  const found = await rows<BranchRow>(
+    `SELECT id, name, address, landmark, city, phone, whatsapp, hours, coordinates, status
+     FROM branches WHERE ${visible("branches")} ORDER BY sort, name`,
+  );
+  return found.map(({ hours, coordinates, ...branch }) => ({
+    ...branch,
+    hours: JSON.parse(hours),
+    location: parseCoordinates(coordinates),
+  }));
 }

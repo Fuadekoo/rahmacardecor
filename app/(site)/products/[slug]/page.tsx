@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { Breadcrumbs, Paragraphs } from "@/components/site/page-parts";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { Stitch } from "@/components/site/stitch";
-import { WhatsAppButton } from "@/components/site/whatsapp";
+import { OrderButton } from "@/components/site/order-button";
 import { Button } from "@/components/ui/button";
 import { getProducts, getSettings } from "@/lib/content";
 import { availabilityLabels, formatPrice, phoneHref } from "@/lib/format";
@@ -90,7 +90,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-6 text-2xl font-semibold">{formatPrice(product.price, business.currency)}</p>
           <p className="mt-1 text-steel">{availabilityLabels[product.availability]}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <WhatsAppButton message={(b) => productMessage(b, product.name)} topic={product.name} />
+            <OrderButton message={(b) => productMessage(b, product.name)} topic={product.name} />
             {business.phone && (
               <Button asChild variant="outline" size="xl">
                 <a href={phoneHref(business.phone)}><Phone aria-hidden="true" /> Call us</a>

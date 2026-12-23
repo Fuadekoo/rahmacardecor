@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
 import { socialLinks } from "@/components/site/footer";
@@ -91,6 +92,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               ))}
             </dl>
           )}
+          <Button asChild variant="outline" size="xl"><Link href="/branches">See all branches</Link></Button>
           {missing.length > 0 && (
             <ToConfirm>{missing.join(", ")}. Add these in Admin, Business details. Visitors don&apos;t see this note.</ToConfirm>
           )}

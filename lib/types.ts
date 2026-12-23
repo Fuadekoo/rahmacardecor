@@ -67,6 +67,21 @@ export interface Testimonial {
   status: Status;
 }
 
+export interface Branch {
+  id: string;
+  name: string;
+  address: string;
+  landmark: string;
+  city: string;
+  phone: string;
+  /** Blank means orders go to the main WhatsApp number. */
+  whatsapp: string;
+  hours: Pair[];
+  /** null until a map pin has been added. */
+  location: { lat: number; lng: number } | null;
+  status: Status;
+}
+
 export interface BusinessSettings {
   name: string;
   tagline: string;

@@ -29,6 +29,13 @@ export const schema = [
     id TEXT PRIMARY KEY, author TEXT NOT NULL, vehicle TEXT NOT NULL DEFAULT '',
     quote TEXT NOT NULL, sort INTEGER NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'draft', createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS branches (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, address TEXT NOT NULL DEFAULT '',
+    landmark TEXT NOT NULL DEFAULT '', city TEXT NOT NULL DEFAULT '',
+    phone TEXT NOT NULL DEFAULT '', whatsapp TEXT NOT NULL DEFAULT '',
+    hours TEXT NOT NULL DEFAULT '[]', coordinates TEXT NOT NULL DEFAULT '',
+    sort INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'draft',
+    createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS inquiries (
     id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL,
     email TEXT NOT NULL DEFAULT '', vehicle TEXT NOT NULL DEFAULT '',

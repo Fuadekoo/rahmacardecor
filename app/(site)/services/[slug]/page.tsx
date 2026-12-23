@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ServiceTile } from "@/components/site/cards";
 import { JsonLd } from "@/components/site/json-ld";
 import { Breadcrumbs, PageHeader, Paragraphs } from "@/components/site/page-parts";
-import { WhatsAppButton } from "@/components/site/whatsapp";
+import { OrderButton } from "@/components/site/order-button";
 import { getServices } from "@/lib/content";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 import { staticSlugs } from "@/lib/static-slugs";
@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: Props) {
                 </ul>
               </>
             )}
-            <WhatsAppButton message={(b) => serviceMessage(b, service.name)} topic={service.name} className="mt-9" />
+            <OrderButton message={(b) => serviceMessage(b, service.name)} topic={service.name} className="mt-9" />
           </div>
         </div>
         {others.length > 0 && (

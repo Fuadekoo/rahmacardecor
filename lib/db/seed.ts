@@ -353,3 +353,12 @@ export const seedGallery = [
   kind: "project",
   status: "published",
 }));
+
+/**
+ * The areas named on the business's Facebook page. Drafts, because the exact
+ * addresses and map pins still have to be supplied.
+ */
+export const seedBranches = [
+  { name: "Betel", city: "Addis Ababa" },
+  { name: "Bole Michael", city: "Addis Ababa" },
+];
